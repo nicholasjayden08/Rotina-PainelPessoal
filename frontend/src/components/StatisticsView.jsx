@@ -14,9 +14,10 @@
  */
 
 import { useEffect, useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Star } from 'lucide-react';
 import { MonthSelector } from './MonthSelector';
 import { RetrospectivaView } from './RetrospectivaView';
+import CeuDoAno from './CeuDoAno';
 import { LoadingBlock, ErrorBlock, MetricCard } from './Shared';
 import { useResumoEstatisticas } from '../hooks/useEstatisticas';
 import { useInsights } from '../hooks/useInsights';
@@ -200,6 +201,7 @@ function InsightsCard({ insights, dadosSuficientes, loading }) {
 export function StatisticsView({ meses, loading, error }) {
     const [selectedMonth, setSelectedMonth] = useState('');
     const [retroAberta, setRetroAberta] = useState(false);
+    const [ceuAberto, setCeuAberto] = useState(false);
     const [ano, mes] = selectedMonth ? selectedMonth.split('-').map(Number) : [];
     const resumoState = useResumoEstatisticas(ano, mes);
     const insightsState = useInsights(ano, mes);
@@ -243,13 +245,22 @@ export function StatisticsView({ meses, loading, error }) {
                     <p className="eyebrow">análise</p>
                     <h1 className="page-title">estatísticas</h1>
                 </div>
-                <button
-                    className="secondary-btn"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-                    onClick={() => setRetroAberta(true)}
-                >
-                    <Sparkles size={14} /> retrospectiva
-                </button>
+                <div style={{ display: 'flex', gap: 8 }}>
+                    <button
+                        className="secondary-btn"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                        onClick={() => setCeuAberto(true)}
+                    >
+                        <Star size={14} /> céu do ano
+                    </button>
+                    <button
+                        className="secondary-btn"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                        onClick={() => setRetroAberta(true)}
+                    >
+                        <Sparkles size={14} /> retrospectiva
+                    </button>
+                </div>
             </header>
 
             <section className="panel" style={{ marginBottom: 16 }}>
@@ -328,6 +339,13 @@ export function StatisticsView({ meses, loading, error }) {
                         loading={insightsState.loading}
                     />
                 </>
+            )}
+
+            {ceuAberto && (
+                <CeuDoAno
+                    ano={ano || new Date().getFullYear()}
+                    onFechar={() => setCeuAberto(false)}
+                />
             )}
 
             {retroAberta && (
