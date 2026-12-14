@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { posicaoDoDia } from '../utils/espiral';
 import { toLocalISO } from '../utils/date';
+import { useHistoricoCompleto } from '../hooks/useRegistrosAtomicos';
 
 const CORES = {
     PRODUTIVO: '#1D9E75',
@@ -13,7 +14,8 @@ const CORES = {
 const contarHabitos = (r) =>
     [r.agua >= 4, r.estudos, r.trabalho, r.academia, r.acordarCedo].filter(Boolean).length;
 
-export default function CeuDoAno({ registros, ano = new Date().getFullYear(), onFechar }) {
+export default function CeuDoAno({ ano = new Date().getFullYear(), onFechar }) {
+    const { historico: registros } = useHistoricoCompleto();
     const [selecionado, setSelecionado] = useState(null);
     const porData = new Map(registros.map((r) => [r.data, r]));
     const totalDias = (new Date(ano, 1, 29).getMonth() === 1) ? 366 : 365;
